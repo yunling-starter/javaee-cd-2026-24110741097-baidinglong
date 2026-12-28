@@ -47,3 +47,9 @@ docker compose up -d
 ```
 
 `docker-compose.yml` 会启动 MySQL 8 与应用容器，并把 `sql/` 挂载为初始化脚本。
+
+## 相关文档
+
+- 需求文档：[../需求文档.md](../需求文档.md)
+- 架构与数据库设计：[../架构与数据库文档.md](../架构与数据库文档.md)
+- AI 使用记录：[../AI_LOG.md](../AI_LOG.md)

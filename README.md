@@ -13,6 +13,9 @@
 
 ```
 .
+├── 需求文档.md                 # 课程设计需求文档
+├── 架构与数据库文档.md         # 系统架构与数据库设计文档
+├── AI_LOG.md                   # AI 使用记录
 ├── tax-system/                 # 期末大作业
 │   ├── src/main/java/com/example/tax/
 │   ├── src/main/resources/
@@ -27,6 +30,9 @@
 
 ## 快速入口
 
+- 需求文档：[需求文档.md](需求文档.md)
+- 架构与数据库文档：[架构与数据库文档.md](架构与数据库文档.md)
+- AI 使用记录：[AI_LOG.md](AI_LOG.md)
 - 税务系统说明：[tax-system/README.md](tax-system/README.md)
 - 实验报告与源码说明：[javaee-labs/README.md](javaee-labs/README.md)
 
