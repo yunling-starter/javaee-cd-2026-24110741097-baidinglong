@@ -5,7 +5,7 @@
 | 课程设计 | Java EE 课程设计（期末大作业）——简易税务管理系统 |
 | 姓名 / 学号 / 班级 | 柏丁龙 / 24110741097 / 24 软工 2 班 |
 | 对应代码目录 | [`tax-system/`](tax-system/) |
-| 仓库 | <https://github.com/yunling-starter/javaee-cd-2024-24110741097-baidinglong> |
+| 仓库 | <https://github.com/yunling-starter/javaee-cd-2026-24110741097-baidinglong> |
 
 ## 范围说明
 
