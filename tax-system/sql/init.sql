@@ -49,6 +49,17 @@ CREATE TABLE tax_declare (
   FOREIGN KEY (taxpayer_id) REFERENCES taxpayer(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='税务申报表';
 
+-- ---------- 税种认定配置表 ----------
+DROP TABLE IF EXISTS tax_type;
+CREATE TABLE tax_type (
+  id            INT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+  type_name     VARCHAR(50)  NOT NULL COMMENT '税种名称',
+  cycle         VARCHAR(20)  DEFAULT '月报' COMMENT '申报周期: 月报/季报/年报',
+  deadline_day  INT          DEFAULT 15 COMMENT '每月截止日',
+  tax_rate      DECIMAL(8,4) DEFAULT NULL COMMENT '默认税率(%)',
+  remark        VARCHAR(500) DEFAULT NULL COMMENT '备注'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='税种认定配置表';
+
 -- ---------- 初始化数据 ----------
 -- 默认管理员: admin / 123456
 -- 默认操作员:  zhangsan / 123456
