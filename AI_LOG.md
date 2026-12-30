@@ -25,6 +25,8 @@
 | AI-CD-04 | 2026-12-30 | 按第二次评语完善侧边栏控制逻辑、GlobalModelAdvice、`tax_type` 修复标注与健康检查说明 | 用户要求：「这个是老师的第二次评语，按照要求帮我完成修改，不能虚假编造，不能自我感觉良好，一定要符合我的作业，同时也要严格按照照片里面的要求来完成」（评语原文要点见下方留存） | ① `需求文档.md` 2.1 末尾补充侧边栏菜单显隐条件说明，新增 2.2.1 节（`layout.html` 侧边栏源码、`th:if` 表达式解析、ADMIN/USER 渲染结果对照、复用范围）；② `需求文档.md` 第 6 节拆分为 6.1 已修复问题（`tax_type` 建表，修复提交 `e187447`）与 6.2 当前限制；③ `架构与数据库文档.md` 新增 1.1.2 节，说明 `GlobalModelAdvice` 源码、`@ControllerAdvice` + `@ModelAttribute` 实现原理、`taxpayers` 使用场景与限制；④ `javaee-labs/lab-reservation/README.md` 功能第 7 项与第七节对照表补全 `HealthServlet` 路径与类名，并注明仓库实际类名；⑤ 本文件追加 AI-CD-04、本轮提示词留存与 2026-11-03 早期提交节点核查 | 对照 `layout.html` 第 32–44 行侧边栏源码与 `th:if` 表达式、`GlobalModelAdvice.java`（23 行）原文、`TaxpayerMapper.xml#list`（`ORDER BY id DESC`）、`DeclareController#addPage`、`declare_form.html`、`HealthServlet.java`、`DBUtil#ping`、`LoginFilter`、`web.xml` 逐项核实；对 2026-11-03 早期记录核查仓库全历史与本地工程目录，当时未找到 AI 交互截图或对话导出，未编造；两张早期截图后于 AI-CD-05 由用户提供并归档 | 已采纳并提交 | 2026-12-30 本轮对话与提交记录 |
 | AI-CD-05 | 2026-12-30 | 补充早期 AI 交互截图与记录 | 用户发送两张豆包早期对话截图并询问「这个可不可以」（用于补充 AI_LOG 中早期关键节点的 AI 交互记录，截图见下方留存） | ① 将两张截图原样归档至 `ai-log/2026-10-27_ui-layout.png`、`ai-log/2026-11-03_docker-deploy.png`；② 本表新增 AI-CD-00A、AI-CD-00B 两条早期记录；③ 更新「2026-11-03 早期提交节点核查」与「未留存的记录」；④ 根目录 `README.md` 目录树补充 `ai-log/` | 截图时间、内容与本地 `tax-system.zip`、`tax-startup6.log`、提交 `8cbc1d8`/`ae47728` 及 `layout.html`、`Dockerfile`、`docker-compose.yml`、`tax-system/README.md`、`sql/init.sql` 逐项核对一致；截图未覆盖的内容（`dd1b8f6` 初始开发对话、`ae47728` 追问后的 AI 回复）未作补写 | 已采纳并提交 | 2026-12-30 本轮对话与截图 |
 
+| AI-CD-06 | 2026-12-30 | 修复状态流转不回填已缴税额、同步文档；生成答辩 PPT 代码截图与代码专题页 | 用户反馈页面截图「已缴纳 0，然后后面是已交税，这个不对吧」，指出应纳税额不为 0、已缴税额为 0 却显示已缴纳；随后确认「按方案 A 改，改完把截图和代码专题页一起做完」 | ① `TaxDeclareMapper.xml` 的 `updateStatus` 改为 `SET status = #{status}, paid_tax = CASE WHEN #{status} = '已缴纳' THEN should_tax ELSE paid_tax END`；② 同步 `需求文档.md`（FR-5.4、业务规则第 4 条、6.1 已修复问题、6.2 第 10 条限制、验收用例、修订记录）与 `架构与数据库文档.md`（路由表、2.6 节 Mapper 说明、第 5 节说明与第 9 条已知问题、修订记录）；③ 以仓库真实源码生成带真实行号的代码截图并制作 4 页答辩代码专题页（`defense-ppt/`，不在本仓库） | ① 对照 `declare_list.html` 操作按钮（待申报→「申报」，已申报→「缴纳」）、`DeclareController.changeStatus`、`TaxDeclareMapper.xml#updateStatus`、`sql/init.sql` 初始数据确认根因：列表按钮只改 `status`，不动 `paid_tax`；② 修改后 `mvn -o -q -DskipTests compile` 编译通过（exit 0）；③ 文档逐处检索同步，无误留的旧 SQL 描述 | 已采纳并提交（`409b740`） | 2026-12-30 本轮对话与提交记录 |
+
 ## 关键提示词与生成结果留存
 
 ### AI-CD-03（2026-12-29）
@@ -95,6 +97,36 @@
 2. 「记录明细」表新增 AI-CD-00A（2026-10-27 页面布局修复）、AI-CD-00B（2026-11-03 部署说明与 Docker 化）两行，写明日期、AI 输入/产出、核对依据与关联提交。
 3. 「2026-11-03 早期提交节点核查」更新为：`8cbc1d8`、`ae47728` 两个节点有截图对应；`dd1b8f6` 的初始实现对话未出现在截图中，仍标注未留存；10-27 布局修复对话发生在首次提交之前，无提交哈希，其结果体现在 `dd1b8f6` 的 `layout.html`。
 4. 根目录 `README.md` 目录树补充 `ai-log/` 说明。
+
+### AI-CD-06（2026-12-30）
+
+**用户提示词（原文）**：
+
+> @Clipboard_Screenshot.png 已缴纳0，然后后面是已交税，这个不对吧
+
+> 按方案 A 改，改完把截图和代码专题页一起做完
+
+**问题核查（依据仓库源码）**：
+
+1. `declare_list.html` 操作列：待申报记录点「申报」调用 `/declare/changeStatus?id=..&status=已申报`，已申报记录点「缴纳」调用 `status=已缴纳`。
+2. `DeclareController.changeStatus` 调用 `declareMapper.updateStatus(id, status)`；修改前 `TaxDeclareMapper.xml` 的 `updateStatus` 为 `UPDATE tax_declare SET status = #{status} WHERE id = #{id}`，不更新 `paid_tax`。
+3. `sql/init.sql` 初始 3 条申报数据本身自洽（12500/12500 已缴纳、30000/0 待申报、2300/0 已申报）；截图中 3 条均已缴纳且已缴税额为 0，是点「申报」「缴纳」推进状态后未回填 `paid_tax` 所致。
+4. 连带影响：首页看板 `SUM(paid_tax)`（已缴税额合计）与「已缴纳」条数对不上。
+
+**AI 侧方案与生成结果**：
+
+1. 给出三种处理方案：A 在 `updateStatus` 中状态置「已缴纳」时自动把 `paid_tax` 置为 `should_tax`（推荐，仅改一条 SQL）；B 缴纳时录入实缴金额；C 不改代码、仅演示前修正数据。用户选择方案 A。
+2. 修改 `tax-system/src/main/resources/mapper/TaxDeclareMapper.xml` 的 `updateStatus`：
+
+   ```sql
+   UPDATE tax_declare
+   SET status = #{status},
+       paid_tax = CASE WHEN #{status} = '已缴纳' THEN should_tax ELSE paid_tax END
+   WHERE id = #{id}
+   ```
+
+   提交为 `409b740 fix(tax): 缴纳状态流转时自动按应纳税额回填已缴税额`；修改后执行 `mvn -o -q -DskipTests compile` 编译通过。
+3. 保留的未改动部分：`changeStatus` 未增加状态顺序校验；「缴纳」按应纳税额全额入账，不支持录入部分实缴金额；编辑表单中「状态」与「已缴税额」为独立字段。以上已如实写入两份文档的已知限制。
 
 ## 2026-11-03 早期提交节点核查（含 2026-10-27 早期对话）
 
