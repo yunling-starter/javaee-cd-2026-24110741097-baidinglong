@@ -1,7 +1,7 @@
 # 配对部署交接单（请搭档按此执行）
 
 项目：实验室设备预约系统（lab-reservation）
-仓库：https://github.com/yunling-starter/tax-sytem （进入 `lab-reservation` 子目录）
+仓库：https://github.com/yunling-starter/javaee-cd-2026-24110741097-baidinglong （进入 `javaee-labs/lab-reservation` 子目录）
 我的环境（供对照）：Windows 11 / JDK 1.8.0_504 / Tomcat 9.0.122（端口 8081）/ MySQL 8.0.46（端口 3306）
 
 ## 一、环境前提
@@ -16,8 +16,8 @@
 ## 二、四条命令
 
 ```bash
-git clone https://github.com/yunling-starter/tax-sytem.git
-cd tax-sytem/lab-reservation
+git clone https://github.com/yunling-starter/javaee-cd-2026-24110741097-baidinglong.git
+cd javaee-cd-2026-24110741097-baidinglong/javaee-labs/lab-reservation
 
 # 1) 按你的 MySQL 口令修改连接配置（两个值都要改）
 #    src/main/resources/db.properties
