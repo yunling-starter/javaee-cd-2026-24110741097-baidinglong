@@ -82,6 +82,9 @@
     </select>
 
     <update id="updateStatus">
-        UPDATE tax_declare SET status = #{status} WHERE id = #{id}
+        UPDATE tax_declare
+        SET status = #{status},
+            paid_tax = CASE WHEN #{status} = '已缴纳' THEN should_tax ELSE paid_tax END
+        WHERE id = #{id}
     </update>
 </mapper>
