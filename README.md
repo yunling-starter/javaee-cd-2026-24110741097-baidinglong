@@ -16,6 +16,7 @@
 ├── 需求文档.md                 # 课程设计需求文档
 ├── 架构与数据库文档.md         # 系统架构与数据库设计文档
 ├── AI_LOG.md                   # AI 使用记录
+├── ai-log/                     # 课程设计早期 AI 对话截图（2026-10-27 布局修复、2026-11-03 部署配置）
 ├── tax-system/                 # 期末大作业
 │   ├── src/main/java/com/example/tax/
 │   ├── src/main/resources/
@@ -33,6 +34,7 @@
 - 需求文档：[需求文档.md](需求文档.md)
 - 架构与数据库文档：[架构与数据库文档.md](架构与数据库文档.md)
 - AI 使用记录：[AI_LOG.md](AI_LOG.md)
+- 早期 AI 对话截图：[ai-log/2026-10-27_ui-layout.png](ai-log/2026-10-27_ui-layout.png)、[ai-log/2026-11-03_docker-deploy.png](ai-log/2026-11-03_docker-deploy.png)
 - 税务系统说明：[tax-system/README.md](tax-system/README.md)
 - 实验报告与源码说明：[javaee-labs/README.md](javaee-labs/README.md)
 
