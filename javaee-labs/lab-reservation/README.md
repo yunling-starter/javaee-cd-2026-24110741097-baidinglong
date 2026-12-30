@@ -26,7 +26,7 @@ Tomcat 9 上，使用 MySQL 8 持久化数据。
 4. 新增预约：校验设备存在且空闲、预约时间晚于当前时间，预约与设备状态在同一事务内提交。
 5. 预约记录：按预约时间倒序展示；仅未开始的预约可取消。
 6. 取消预约：事务内删除记录并把设备状态恢复为“空闲”，失败回滚。
-7. 健康检查：`GET /health` 返回服务与数据库状态 JSON，供部署验证使用。
+7. 健康检查（`GET /health`）：由 `com.example.servlet.HealthServlet`（`src/main/java/com/example/servlet/HealthServlet.java`，`@WebServlet("/health")`）实现，调用 `com.example.util.DBUtil#ping`（执行 `SELECT 1`）检测数据库连通性，返回服务与数据库状态 JSON，供部署验证使用。
 8. 统一错误页：404 / 500 跳转到 `error.jsp`。
 
 ## 三、目录结构
@@ -118,8 +118,10 @@ curl http://localhost:8081/lab-reservation/health
 | 4 | 新增预约 | `servlet/ReservationAddServlet.java`（`/reservation/add`，GET 表单 / POST 提交）→ `service/ReservationService#add` | 存在：校验设备存在且空闲、预约时间晚于当前时间、用途不超过 200 字符；`setAutoCommit(false)` 事务提交，异常 `rollback()` |
 | 5 | 预约记录 | `servlet/ReservationServlet.java`（`/reservation`）→ `dao/ReservationDao#listAll`（`ORDER BY reserve_time DESC`）→ `webapp/reservation.jsp` | 存在：按预约时间倒序；向页面传 `now` 供模板判断是否可取消 |
 | 6 | 取消预约 | `servlet/CancelReservationServlet.java`（`/reservation/cancel`，POST）→ `service/ReservationService#cancel` | 存在：仅允许取消未开始的预约；事务内删除记录并把设备状态恢复为空闲，异常回滚 |
-| 7 | 健康检查 | `servlet/HealthServlet.java`（`@WebServlet("/health")`，GET）→ `util/DBUtil#ping` | 存在：数据库正常返回 HTTP 200 与 `{"status":"ok","service":"lab-reservation","db":"up","time":"..."}`；数据库异常返回 HTTP 503，并在 JSON 中附带 `error` |
+| 7 | 健康检查 | `src/main/java/com/example/servlet/HealthServlet.java`（`com.example.servlet.HealthServlet`，`@WebServlet("/health")`，GET）→ `util/DBUtil#ping`（`SELECT 1`） | 存在：数据库正常返回 HTTP 200 与 `{"status":"ok","service":"lab-reservation","db":"up","time":"..."}`；数据库异常返回 HTTP 503 与 `{"status":"down","service":"lab-reservation","db":"down","time":"...","error":"..."}`；`LoginFilter` 的 `urlPatterns` 不含 `/health`，无需登录即可访问 |
 | 8 | 统一错误页 | `webapp/WEB-INF/web.xml`（`error-page`：404、500、`java.lang.Throwable`）→ `webapp/error.jsp` | 存在：`error.jsp` 文件存在，`web.xml` 已配置三类错误映射 |
 
 > 说明：所有 Servlet 均通过 `@WebServlet` 注解注册路由，`web.xml` 仅包含欢迎页、会话与错误页配置；本核对只读检查源码，未改动代码。
+>
+> 类名核对（2026-12-30）：`src/main/java/com/example/servlet/` 目录下的健康检查实现类名为 `HealthServlet.java`（`com.example.servlet.HealthServlet`），仓库中不存在 `HealthCheckServlet.java`；若复核记录中写作 `HealthCheckServlet`，以仓库实际文件 `HealthServlet.java` 为准。
 
