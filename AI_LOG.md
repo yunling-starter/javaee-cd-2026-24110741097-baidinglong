@@ -20,6 +20,7 @@
 | AI-CD-01 | 2026-12-28 | 课程设计仓库合规核对 | 对照任课教师截图要求，检查 GitHub 仓库是否满足：仓库名规范、README、数据库脚本、AI LOG、需求文档、架构与数据库文档、代码已推送 | 逐项核对结果：仓库名、README、数据库脚本、代码推送 4 项满足；AI LOG、需求文档、架构与数据库文档 3 项缺失 | 核对均基于 GitHub 仓库实际文件与 31 次提交记录，本地与远端内容逐一比对 | 作为后续补齐依据 | 2026-12-28 仓库核对过程与提交记录 |
 | AI-CD-02 | 2026-12-28 | 课程设计文档补齐 | 按教师要求补齐缺失的 AI LOG、需求文档、架构与数据库文档，要求内容真实、可复核，不改动业务代码 | `需求文档.md`、`架构与数据库文档.md`、`AI_LOG.md`，并在 `README.md`、`tax-system/README.md` 增加文档入口 | 文档中功能、路由、会话属性、表结构、约束均逐项对照 `tax-system/` 源码、12 个 Thymeleaf 模板、`sql/init.sql`、`pom.xml`、`application.yml` 整理；对脚本与代码不一致之处（如 `tax_type` 表缺少建表语句）如实列为已知问题 | 已提交；其中 `tax_type` 建表问题在 AI-CD-03 中修复 | 2026-12-28 文档补齐过程与提交记录 |
 | AI-CD-03 | 2026-12-29 | 按教师评语完善文档、数据库脚本并留存提示词 | 用户要求：「根据这个评语来进行修改完善」（评语详见下方「关键提示词与生成结果留存」） | ① `需求文档.md` 第 2 章补全角色权限矩阵、侧边栏菜单控制逻辑与三层权限校验现状，同步税种认定表说明；② `架构与数据库文档.md` 1.1.1 补全 6 个 Controller 职责划分表，同步 `tax_type` 表结构、E-R 与已知问题；③ `tax-system/sql/init.sql` 新增 `tax_type` 建表语句；④ `javaee-labs/lab-reservation/README.md` 补全目录结构并新增 8 项功能与代码对照表；⑤ 本文件追加 AI-CD-03 及提示词留存 | ① 对照 `layout.html` 菜单项与 `th:if` 条件、6 个 Controller 的实际路由与方法；② `tax_type` 字段逐项对照 `TaxType` 实体、`TaxTypeMapper.xml`、`tax_type_form.html`（含 `step="0.0001"`）；③ 对照 `HealthServlet`、`LoginFilter`、`web.xml` 等核实 8 项实验功能；未编造任何缺失的 AI 截图或对话 | 已采纳并提交 | 2026-12-29 本轮对话与提交记录 |
+| AI-CD-04 | 2026-12-30 | 按第二次评语完善侧边栏控制逻辑、GlobalModelAdvice、`tax_type` 修复标注与健康检查说明 | 用户要求：「这个是老师的第二次评语，按照要求帮我完成修改，不能虚假编造，不能自我感觉良好，一定要符合我的作业，同时也要严格按照照片里面的要求来完成」（评语原文要点见下方留存） | ① `需求文档.md` 2.1 末尾补充侧边栏菜单显隐条件说明，新增 2.2.1 节（`layout.html` 侧边栏源码、`th:if` 表达式解析、ADMIN/USER 渲染结果对照、复用范围）；② `需求文档.md` 第 6 节拆分为 6.1 已修复问题（`tax_type` 建表，修复提交 `4f77de9`）与 6.2 当前限制；③ `架构与数据库文档.md` 新增 1.1.2 节，说明 `GlobalModelAdvice` 源码、`@ControllerAdvice` + `@ModelAttribute` 实现原理、`taxpayers` 使用场景与限制；④ `javaee-labs/lab-reservation/README.md` 功能第 7 项与第七节对照表补全 `HealthServlet` 路径与类名，并注明仓库实际类名；⑤ 本文件追加 AI-CD-04、本轮提示词留存与 2026-11-03 早期提交节点核查 | 对照 `layout.html` 第 32–44 行侧边栏源码与 `th:if` 表达式、`GlobalModelAdvice.java`（23 行）原文、`TaxpayerMapper.xml#list`（`ORDER BY id DESC`）、`DeclareController#addPage`、`declare_form.html`、`HealthServlet.java`、`DBUtil#ping`、`LoginFilter`、`web.xml` 逐项核实；对 2026-11-03 早期记录核查仓库全历史与本地工程目录，未找到 AI 交互截图或对话导出，未编造 | 已采纳并提交 | 2026-12-30 本轮对话与提交记录 |
 
 ## 关键提示词与生成结果留存
 
@@ -48,10 +49,52 @@
 4. `javaee-labs/lab-reservation/README.md` 补全目录树，并新增「七、功能与代码对照」表，8 项功能逐项对应到实现类/配置；确认 `HealthServlet` 位于 `com.example.servlet` 包并映射 `GET /health`。
 5. 本轮改动拆分为多个「模块: 动作描述」格式的提交（`tax: 补充 tax_type 表初始化脚本`、`docs: 补全需求文档角色权限说明并更新税种认定描述`、`docs: 补全架构文档 Controller 职责并同步 tax_type 表结构`、`docs: 补充 lab-reservation 功能与代码对照表`、`docs: 留存本轮 AI 提示词与生成结果至 AI_LOG`）。
 
+### AI-CD-04（2026-12-30）
+
+**用户提示词（原文）**：
+
+> @Clipboard_Screenshot.png 这个是老师的第二次评语，按照要求帮我完成修改，不能虚假编造，不能自我感觉良好，一定要符合我的作业，同时也要严格按照照片里面的要求来完成
+
+**随提示词提交的教师第二次评语要点（原文摘录）**：
+
+- 文档完整性：
+  - 「需求文档.md第2章用户与角色部分已补充角色权限说明（需求文档.md第2.1节），但侧边栏菜单控制逻辑仍未具体说明（需求文档.md第2.1节末尾）。需补充说明不同角色登录后侧边栏菜单项的显隐控制逻辑，例如如何通过Thymeleaf的th:if实现。」
+  - 「架构与数据库文档.md第1章系统总体架构部分已补充Controller层描述（架构与数据库文档.md第1.1节），但缺少对GlobalModelAdvice具体作用的说明。需补充说明GlobalModelAdvice如何为所有已登录页面统一注入taxpayers下拉数据，包括其实现原理和使用场景。」
+- 代码与文档一致性：
+  - 「tax-system/sql/init.sql中已补充tax_type表的建表语句（AI_LOG.md中AI-CD-03记录），但需求文档第6节已知问题中未同步更新此变更。需在需求文档.md第6节中移除关于tax_type表缺失的说明，或明确标注该问题已修复。」
+  - 「javaee-labs/lab-reservation/README.md描述的8项功能中，健康检查功能（GET /health）的实现类仍未在文档中展示（javaee-labs/lab-reservation/src/main/java/com/example/servlet/HealthCheckServlet.java）。需在README中补充该Servlet的类名和简要说明，或确认该功能是否已移除。」
+- 提交规范：提交信息规范比例 0.72，仍存在部分简略提交，建议继续采用「模块: 动作描述」格式；AI 使用记录缺少 2026-11-03 早期提交的对话记录，建议补充早期关键节点的 AI 交互截图或日志。
+- 可执行动作：① 补充需求文档侧边栏菜单控制逻辑，提交信息注明 `docs: 补充需求文档菜单控制逻辑`；② 补充架构文档 GlobalModelAdvice 实现原理与使用场景，提交信息注明 `docs: 完善GlobalModelAdvice说明`；③ 健康检查文档二选一：方案 1 在 `lab-reservation/README.md` 补充健康检查 Servlet 类名和说明，方案 2 若功能已移除则删除功能列表第 7 项；④ 在 AI_LOG 中追加早期关键节点的 AI 交互记录，注明具体日期和提交哈希。
+
+**AI 侧关键设计决策与生成结果**：
+
+1. `需求文档.md`：在 2.1 末尾补充侧边栏菜单显隐条件说明；新增 2.2.1 节，摘录 `layout.html` 第 32–44 行侧边栏源码，说明 `th:if="${session.loginUser != null and session.loginUser.role == 'ADMIN'}"` 由 Thymeleaf 服务端求值（条件为 false 时 `<a>` 标签不输出到 HTML），给出 ADMIN 8 项 / USER 7 项的渲染结果对照，并注明 `th:if` 不拦截直接访问 `/user/list` 的现状。
+2. `需求文档.md` 第 6 节重构为「6.1 已修复问题（不在下方限制清单内）」表格 +「6.2 当前仍存在的限制」：`tax_type` 表缺少建表脚本标注为已修复（修复日期 2026-12-29，修复提交 `4f77de9`，`sql/init.sql` 已含 `CREATE TABLE tax_type`），不再列为已知问题。
+3. `架构与数据库文档.md` 新增 1.1.2 节：按 `GlobalModelAdvice.java`（23 行）源码说明 `@ControllerAdvice` 全局生效、`@ModelAttribute` 方法在任一 Controller 处理器方法前执行并合并模型属性、`session.getAttribute("loginUser") == null` 直接返回不查询、已登录时调用 `taxpayerMapper.list(null)`（`SELECT * FROM taxpayer ORDER BY id DESC`）注入 `taxpayers`；使用场景为顶栏纳税人下拉（`layout.html`）与申报录入页纳税人下拉（`declare_form.html`）；如实注明 `DeclareController#addPage` 也显式再查一次同名 `taxpayers` 属性（内容一致，后写覆盖前值）、覆盖页面范围、每请求全表查询与不参与权限校验等限制。
+4. `javaee-labs/lab-reservation/README.md`：采用方案 1（功能确实存在，未采用方案 2）。功能第 7 项与第七节对照表写入实现类全路径 `src/main/java/com/example/servlet/HealthServlet.java` 与全限定名 `com.example.servlet.HealthServlet`，说明返回 200/503 的 JSON 字段；同时如实注明仓库实际类名为 `HealthServlet.java`，不存在 `HealthCheckServlet.java`（评语中的类名与仓库实际文件不一致）。
+5. 2026-11-03 早期 AI 记录：核查仓库全历史文件与本地工程目录后未找到 AI 交互截图或对话导出（详见下方「2026-11-03 早期提交节点核查」），未编造；改为登记 3 个早期提交节点的哈希、日期、提交信息与变更统计。
+6. 本轮提交全部采用「模块: 动作描述」格式（`docs: 补充需求文档菜单控制逻辑`、`docs: 完善GlobalModelAdvice说明`、`docs: 更新需求文档已知问题中tax_type修复状态`、`lab: 补充HealthServlet文档说明`、`docs: 补充AI_LOG第二次评语记录与早期提交节点核查`）。
+
+## 2026-11-03 早期提交节点核查
+
+`tax-system` 在 2026-11-03 共有 3 个提交，均为仓库可核验事实（`git show --stat`）：
+
+| 提交哈希 | 提交时间 | 提交信息 | 变更概要 | 该节点的 AI 交互留存情况 |
+| --- | --- | --- | --- | --- |
+| `d73186d` | 2026-11-03 17:02:47 +0800 | 简易税务管理Web系统: 登录/纳税人管理/申报录入/查询/权限 | 38 files changed, 1849 insertions(+)：初始 Spring Boot 工程（`pom.xml`、`sql/init.sql`、全部 Java 源码、Mapper XML、Thymeleaf 模板） | 仓库及本地目录中均未找到对应的 AI 对话导出、提示词文本或交互截图 |
+| `b6b5083` | 2026-11-03 17:31:29 +0800 | 添加Docker部署配置 | 2 files changed, 22 insertions(+)：`Dockerfile`、`docker-compose.yml` | 同上，未找到留存 |
+| `b40f412` | 2026-11-03 17:33:28 +0800 | 打包jar,支持docker一键部署 | 2 files changed, 2 insertions(+), 1 deletion(-)：`.gitignore`、`target/tax-system-1.0.0.jar` | 同上，未找到留存 |
+
+核查范围与结论：
+
+1. 仓库全部历史文件（`git log --all --name-only` 去重检查，含已删除文件）：与 AI/对话/截图相关的文件仅有 `AI_LOG.md` 与 `javaee-labs/` 下的实验材料（`javaee-labs/screenshots/28_ai_dialog.png` 属于实验四，不属于本次课程设计），`tax-system/` 没有 AI 交互截图或对话日志文件。
+2. 本地工程目录 `C:\Users\ADMIN\Doubao\chats\2026-10-27\new-chat\`：仅有 6 个 Spring Boot 启动日志 `tax-startup*.log`（2026-10-27，内容为 Maven / Spring Boot 运行与报错输出）与 `tax-system.zip`，不是 AI 对话记录；本地 `tax-system/` 目录内也仅有工程源码与构建产物。
+3. 结论：无法在不编造的前提下补录 2026-11-03 的 AI 交互截图或日志。本日志仅登记上述 3 个提交节点作为可核验事实，不填写「给 AI 的要求 / AI 产出」。如后续找到原始截图或对话导出，再按 AI-CD-01～04 的格式按时间顺序补充并注明文件名与日期。
+
 ## 未留存的记录
 
-- 2026-11-03 的 `d73186d`、`b6b5083`、`b40f412` 为 `tax-system` 早期实现提交；仓库中没有留存该阶段 AI 对话导出、提示词文本或交互截图，因此本日志不虚构补写。如后续找到原始 AI 交互截图或日志文件，可补入仓库并在上表追加对应记录（注明文件名与日期）。
-- 本次及后续 AI 辅助记录按要求保留原始提示词与生成结果（见上节）；早期无法核实的内容继续保持缺省，不做推测。
+- 2026-11-03 的 `d73186d`、`b6b5083`、`b40f412` 为 `tax-system` 早期实现提交；仓库中没有留存该阶段 AI 对话导出、提示词文本或交互截图（核查范围与提交明细见上节「2026-11-03 早期提交节点核查」），因此本日志不虚构补写。如后续找到原始 AI 交互截图或日志文件，可补入仓库并在「记录明细」表追加对应记录（注明文件名与日期）。
+- 本次及后续 AI 辅助记录按要求保留原始提示词与生成结果（见「关键提示词与生成结果留存」）；早期无法核实的内容继续保持缺省，不做推测。
 
 ## 维护约定
 
